@@ -1,0 +1,36 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Réglages communs à toutes les pages (en-tête, pied de page, liens, mentions).
+# Ce fichier se modifie directement sur GitHub : icône crayon, puis « Commit changes ».
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: The Legacy Circle
+signature: Le cercle des femmes qui bâtissent
+
+# Référencement et aperçu quand le lien est partagé (Instagram, WhatsApp, iMessage)
+seo:
+  title: "The Legacy Circle — Le cercle des femmes qui bâtissent"
+  description: "Une communauté de femmes qui développent leur intelligence financière, comprennent mieux leur argent et construisent leur patrimoine avec intention. Rejoins la liste d'attente."
+
+instagram:
+  handle: "@itsmargueritesaphir"
+  url: "https://www.instagram.com/itsmargueritesaphir/"
+
+cta:
+  label: Rejoindre la liste d'attente
+  target: "#liste-attente"
+
+# true  : les éléments pas encore fournis s'affichent comme « À compléter » (maquette, relecture).
+# false : ils sont masqués (à passer à false avant la mise en ligne s'il en reste).
+showPlaceholders: true
+
+# Identifiant du Pixel Meta. Laisser vide pour ne pas le charger. Il n'est chargé qu'après consentement.
+metaPixelId: ""
+
+# Société éditrice : à fournir par Marguerite. Laisser vide tant que l'information n'est pas confirmée.
+legal:
+  company: ""          # dénomination et forme juridique
+  address: ""          # adresse du siège
+  registration: ""     # SIREN / RCS
+  director: ""         # directrice de la publication
+  contactEmail: ""     # adresse de contact (données personnelles, mentions légales)
+  host: "Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, États-Unis"

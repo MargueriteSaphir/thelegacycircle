@@ -1,0 +1,32 @@
+---
+import site from '../../content/site.yaml';
+import Cta from '../Cta.astro';
+const { s } = Astro.props;
+const ring = (n: number, r: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2;
+    return { x: +(200 + r * Math.cos(a)).toFixed(1), y: +(200 + r * Math.sin(a)).toFixed(1) };
+  });
+// Met en couleur les deux derniers mots du titre (« avec intention ? »).
+const m = String(s.title).match(/^(.*?)(\s+\S+\s+\S+\s*\?|\s+\S+)$/);
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="signature reveal">{site.signature}</p>
+      <h1 class="reveal" style="--i:1">{m ? <>{m[1]}<em>{m[2]}</em></> : s.title}</h1>
+      <p class="lead reveal" style="--i:2">{s.text}</p>
+      <div class="reveal" style="--i:3"><Cta where="hero" /></div>
+      {s.note && <p class="hero-note reveal" style="--i:4">{s.note}</p>}
+    </div>
+    <div class="sun" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="128" fill="var(--figue)" />
+        <circle cx="262" cy="258" r="62" fill="var(--or)" />
+        <circle cx="200" cy="200" r="128" fill="none" stroke="var(--prune)" stroke-width="0" />
+        <g class="ring" fill="var(--or)">{ring(22, 166).map((p) => <circle cx={p.x} cy={p.y} r="7.5" />)}</g>
+        <g class="ring ring--2" fill="var(--beurre)">{ring(40, 196).map((p) => <circle cx={p.x} cy={p.y} r="3.6" />)}</g>
+      </svg>
+    </div>
+  </div>
+</section>

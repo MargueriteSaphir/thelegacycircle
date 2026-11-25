@@ -1,0 +1,22 @@
+---
+const { s } = Astro.props;
+---
+<section class="section pillars-section" id={s.id}>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">{s.eyebrow}</p>
+      <h2>{s.title}</h2>
+    </div>
+    <ol class="pillars" style="list-style:none;padding:0;margin:0">
+      {s.pillars.map((p: any, i: number) => (
+        <li class:list={['pillar', `pillar--${(i % 4) + 1}`, 'reveal', i >= 2 && 'on-dark']} style={`--i:${i}`}>
+          <span class="pillar-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="pillar-name" lang="en">{p.name}</h3>
+            <p style="margin-top:0.9rem">{p.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

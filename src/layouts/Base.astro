@@ -1,0 +1,59 @@
+---
+import { existsSync } from 'node:fs';
+import '@fontsource-variable/fraunces/soft.css';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/albert-sans';
+import '../styles/global.css';
+import site from '../content/site.yaml';
+import CookieBanner from '../components/CookieBanner.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props { title?: string; description?: string; noindex?: boolean }
+const { title = site.seo.title, description = site.seo.description, noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(`${base}/og.jpg`, Astro.site).href;
+// Genty (police sous licence) : il suffit de déposer public/fonts/genty.woff2 pour qu'elle remplace la police provisoire.
+const hasGenty = existsSync(new URL('../../public/fonts/genty.woff2', import.meta.url));
+const gentyCss = `@font-face{font-family:'Genty';src:url('${base}/fonts/genty.woff2') format('woff2');font-weight:400 900;font-display:swap}`;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#FBF4E8" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {hasGenty && <style set:html={gentyCss} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body data-base={base} data-pixel={site.metaPixelId || undefined}>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <Header />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Footer />
+    <slot name="after" />
+    <CookieBanner />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

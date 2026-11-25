@@ -1,0 +1,12 @@
+---
+// Couronne de lumière : un cercle de points. Piste de logo indicative, en attendant les fichiers définitifs.
+interface Props { dots?: number; radius?: number; dot?: number; alt?: number; color?: string; class?: string; title?: string }
+const { dots = 12, radius = 38, dot = 5.2, alt = dot, color = 'var(--or)', class: cls, title } = Astro.props;
+const points = Array.from({ length: dots }, (_, i) => {
+  const a = (i / dots) * Math.PI * 2 - Math.PI / 2;
+  return { x: +(50 + radius * Math.cos(a)).toFixed(2), y: +(50 + radius * Math.sin(a)).toFixed(2), r: i % 2 ? alt : dot };
+});
+---
+<svg class={cls} viewBox="0 0 100 100" fill={color} role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'}>
+  {points.map((p) => <circle cx={p.x} cy={p.y} r={p.r} />)}
+</svg>

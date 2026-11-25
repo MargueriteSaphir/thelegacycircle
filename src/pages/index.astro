@@ -1,0 +1,29 @@
+---
+import landing from '../content/landing.yaml';
+import site from '../content/site.yaml';
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Audience from '../components/sections/Audience.astro';
+import Faq from '../components/sections/Faq.astro';
+import Founder from '../components/sections/Founder.astro';
+import Hero from '../components/sections/Hero.astro';
+import Inside from '../components/sections/Inside.astro';
+import Pillars from '../components/sections/Pillars.astro';
+import Spirit from '../components/sections/Spirit.astro';
+import Waitlist from '../components/sections/Waitlist.astro';
+
+// Chaque « type » de landing.yaml correspond à un bloc réutilisable sur d'autres pages.
+const blocks: Record<string, any> = { hero: Hero, spirit: Spirit, inside: Inside, pillars: Pillars, audience: Audience, founder: Founder, waitlist: Waitlist, faq: Faq };
+const sections = landing.sections.filter((s: any) => !s.hidden && blocks[s.type]);
+const faq = sections.find((s: any) => s.type === 'faq');
+const faqLd = faq && {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.items.filter((i: any) => i.a).map((i: any) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
+---
+<Base>
+  {sections.map((s: any) => { const Block = blocks[s.type]; return <Block s={s} />; })}
+  {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
+  <div class="sticky-cta" id="sticky-cta" slot="after"><Cta where="barre-mobile" label={site.cta.label} /></div>
+</Base>

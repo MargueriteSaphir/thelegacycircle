@@ -1,0 +1,14 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="cookies" id="cookies" role="dialog" aria-labelledby="cookies-title" aria-describedby="cookies-text" hidden>
+  <h2 id="cookies-title">Mesure d'audience</h2>
+  <p id="cookies-text">
+    Avec ton accord, nous mesurons les visites de cette page pour l'améliorer. Rien n'est déposé ni mesuré sans ton accord.{' '}
+    <a href={`${base}/politique-de-confidentialite/`}>En savoir plus</a>
+  </p>
+  <div class="cookies-actions">
+    <button class="btn" type="button" data-consent="denied">Refuser</button>
+    <button class="btn" type="button" data-consent="granted">Accepter</button>
+  </div>
+</div>

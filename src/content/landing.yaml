@@ -1,0 +1,123 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Contenu de la landing page. Chaque bloc « - type: … » est une section de la page.
+# Pour modifier un texte : changer ce qui est entre guillemets.
+# Pour déplacer une section : couper-coller son bloc entier ailleurs dans la liste.
+# Pour masquer une section : ajouter la ligne « hidden: true » dans son bloc.
+# Un champ laissé vide ("") s'affiche comme « À compléter » tant que showPlaceholders est activé.
+# ─────────────────────────────────────────────────────────────────────────────
+
+sections:
+  - type: hero
+    title: "Et si tu construisais ton patrimoine avec intention ?"
+    text: "The Legacy Circle est une communauté de femmes qui souhaitent développer leur intelligence financière, mieux comprendre leur argent et construire leur patrimoine avec intention."
+    note: "La liste d'attente est ouverte. Les places du Circle sont limitées."
+
+  - type: spirit
+    id: esprit
+    eyebrow: L'esprit du Circle
+    quote: "Ici, on ne vient pas simplement regarder des vidéos et repartir. On vient apprendre les unes des autres, partager nos expériences, poser nos questions, célébrer nos avancées et nous encourager mutuellement."
+    text: "Je souhaite construire une communauté vivante, portée par des femmes qui ont envie de s'impliquer, de participer aux échanges et de contribuer à l'expérience collective."
+    author: Marguerite
+    note: "Il n'est pas nécessaire d'être experte en finances : les débutantes comme les femmes qui ont déjà commencé à investir ont leur place."
+
+  - type: inside
+    id: interieur
+    eyebrow: Chaque mois, chaque semaine
+    title: "Ce qui t'attend à l'intérieur"
+    cta: true          # affiche le bouton « Rejoindre la liste d'attente » après les cartes
+    cards:
+      - icon: play
+        title: The Monthly Masterclass
+        text: "Une vidéo exclusive chaque mois pour approfondir un sujet financier, entrepreneurial ou patrimonial, lié aux quatre piliers."
+      - icon: live
+        title: The Monthly Live
+        text: "Un rendez-vous en direct chaque mois pour poser tes questions et échanger. Les replays sont accessibles aux membres."
+      - icon: community
+        title: The Community
+        text: "L'espace privé pour discuter, partager ses expériences, s'encourager et apprendre les unes des autres."
+      - icon: letter
+        title: The Legacy Letter
+        text: "Une lettre hebdomadaire de Marguerite autour de l'argent, de la foi, du patrimoine et de la construction d'un héritage."
+      - icon: library
+        title: The Resource Library
+        text: "Une bibliothèque de ressources qui s'enrichit progressivement : supports pratiques, documents, recommandations, outils."
+
+  - type: pillars
+    id: piliers
+    eyebrow: Les quatre piliers
+    title: "Le Circle aborde la construction du patrimoine dans son ensemble."
+    pillars:
+      - name: CREATE
+        text: "Développer ses revenus, ses compétences et ses opportunités."
+      - name: HANDLE
+        text: "Gérer son argent, organiser ses finances, épargner et planifier."
+      - name: MULTIPLY
+        text: "Comprendre l'investissement et faire croître son patrimoine."
+      - name: TRANSMIT
+        text: "Protéger ce que l'on construit et préparer sa transmission."
+
+  - type: audience
+    id: pour-qui
+    eyebrow: Pour qui ?
+    title: "À qui s'adresse le Circle ?"
+    intro: "Aux femmes qui veulent :"
+    items:
+      - "reprendre le contrôle de leurs finances ;"
+      - "mieux gérer leur argent et développer leur épargne ;"
+      - "apprendre à investir ;"
+      - "développer leurs revenus ;"
+      - "construire un patrimoine sur le long terme ;"
+      - "réfléchir à leur rapport à l'argent à travers leurs valeurs et leur foi."
+    note: "Il n'est pas nécessaire d'avoir déjà un patrimoine ni des connaissances financières pour commencer."
+
+  - type: founder
+    id: fondatrice
+    eyebrow: La fondatrice
+    title: "Marguerite"
+    # Les trois éléments ci-dessous sont à fournir par Marguerite. Rien ne doit être inventé.
+    photo: ""          # chemin d'une image déposée dans public/images/, ex. "images/marguerite.jpg"
+    photoAlt: ""
+    bio: ""            # courte présentation
+    vision: ""         # sa vision de l'éducation financière et de la construction du patrimoine
+
+  - type: waitlist
+    title: "Rejoins les premières femmes du Legacy Circle."
+    text: "Inscris-toi à la liste d'attente pour être informée en avant-première de l'ouverture et accéder aux conditions privilégiées réservées aux membres fondatrices."
+    button: Je rejoins la liste d'attente
+    whyLabel: "Qu'est-ce qui te donne envie de rejoindre le Circle ?"
+    interestsLabel: "Ce qui t'intéresse le plus"
+    # Les clés (key) correspondent aux segments Flodesk « MS – … » : ne pas les modifier.
+    interests:
+      - { key: gestion, label: "Gestion de l'argent" }
+      - { key: revenus, label: "Développement des revenus" }
+      - { key: investissement, label: "Investissement" }
+      - { key: patrimoine, label: "Construction du patrimoine" }
+      - { key: foi, label: "Foi et argent" }
+      - { key: communaute, label: "Communauté et échanges" }
+    consent: "J'accepte de recevoir les e-mails de The Legacy Circle. Je peux me désinscrire à tout moment."
+    successTitle: "Tu es sur la liste."
+    successText: "Merci ! Tu seras informée en avant-première de l'ouverture du Circle. En attendant, retrouve Marguerite sur Instagram."
+
+  - type: faq
+    id: faq
+    eyebrow: Questions fréquentes
+    title: "Tu te demandes peut-être…"
+    cta: true
+    # Une réponse vide ("") reste un espace réservé : elle sera complétée quand l'offre sera finalisée.
+    items:
+      - q: "Qu'est-ce que The Legacy Circle ?"
+        a: "The Legacy Circle est une communauté privée de femmes chrétiennes qui veulent développer leur intelligence financière, mieux comprendre leur argent et construire leur patrimoine avec intention. Ce n'est ni une bibliothèque de formations ni une newsletter payante : c'est une communauté vivante, où les membres participent, posent leurs questions, partagent leurs expériences et apprennent les unes des autres."
+      - q: "À qui s'adresse la communauté ?"
+        a: "Aux femmes qui veulent reprendre le contrôle de leurs finances, mieux gérer leur argent, apprendre à investir, développer leurs revenus et construire un patrimoine sur le long terme, en réfléchissant à leur rapport à l'argent à travers leurs valeurs et leur foi."
+      - q: "Faut-il déjà avoir des connaissances en finances ?"
+        a: "Non. Il n'est pas nécessaire d'être experte en finances ni d'avoir déjà un patrimoine pour commencer : les débutantes comme les femmes qui ont déjà commencé à investir ont leur place."
+      - q: "Comment fonctionne l'abonnement ?"
+        a: ""
+      - q: "Que comprend l'adhésion ?"
+        a: "Cinq rendez-vous : The Monthly Masterclass, The Monthly Live et ses replays, The Community, The Legacy Letter chaque semaine et The Resource Library."
+      - q: "Quand The Legacy Circle ouvrira-t-il ?"
+        a: ""
+      - q: "Quel sera le tarif ?"
+        a: ""
+      - q: "Quelle est la différence entre The Legacy Circle et The Legacy Method ?"
+        a: ""

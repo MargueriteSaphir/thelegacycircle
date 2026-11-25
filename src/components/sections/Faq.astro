@@ -1,0 +1,25 @@
+---
+import site from '../../content/site.yaml';
+import Cta from '../Cta.astro';
+import Todo from '../Todo.astro';
+const { s } = Astro.props;
+// Une question sans réponse n'est affichée que comme espace réservé ; aucune réponse n'est inventée.
+const items = s.items.filter((it: any) => it.a || site.showPlaceholders);
+---
+<section class="section" id={s.id}>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">{s.eyebrow}</p>
+      <h2>{s.title}</h2>
+    </div>
+    <div class="faq-list reveal">
+      {items.map((it: any) => (
+        <details>
+          <summary>{it.q}</summary>
+          <div class="faq-answer">{it.a ? <p>{it.a}</p> : <Todo what="Réponse à venir, une fois l'offre finalisée." />}</div>
+        </details>
+      ))}
+    </div>
+    {s.cta && <div class="cta-row reveal" style="justify-content:flex-start"><Cta where="apres-faq" /></div>}
+  </div>
+</section>

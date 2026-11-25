@@ -1,0 +1,29 @@
+---
+import site from '../content/site.yaml';
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+const l = site.legal;
+const complete = l.company && l.address && l.registration && l.director && l.contactEmail;
+---
+<Base title={`Mentions légales — ${site.name}`} noindex={!complete}>
+  <section class="page">
+    <div class="wrap prose">
+      <h1>Mentions légales</h1>
+
+      <h2>Éditrice du site</h2>
+      {l.company ? <p>{l.company}<br />{l.address}<br />{l.registration}</p> : <Todo what="Dénomination, forme juridique, adresse du siège et numéro d'immatriculation de la société éditrice (à fournir par Marguerite)." />}
+
+      <h2>Directrice de la publication</h2>
+      {l.director ? <p>{l.director}</p> : <Todo what="Nom de la directrice de la publication." />}
+
+      <h2>Contact</h2>
+      {l.contactEmail ? <p><a href={`mailto:${l.contactEmail}`}>{l.contactEmail}</a></p> : <Todo what="Adresse e-mail de contact." />}
+
+      <h2>Hébergement</h2>
+      <p>{l.host}</p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>Les textes, visuels et éléments graphiques de ce site sont la propriété de leur éditrice. Toute reproduction sans autorisation est interdite.</p>
+    </div>
+  </section>
+</Base>

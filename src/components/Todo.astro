@@ -1,0 +1,7 @@
+---
+// Espace réservé visible uniquement tant que showPlaceholders est activé dans site.yaml.
+import site from '../content/site.yaml';
+interface Props { what: string }
+const { what } = Astro.props;
+---
+{site.showPlaceholders && <p class="todo"><strong>À compléter</strong>{what}</p>}

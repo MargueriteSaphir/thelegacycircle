@@ -1,0 +1,18 @@
+---
+import Crown from '../Crown.astro';
+const { s } = Astro.props;
+---
+<section class="section spirit on-dark" id={s.id}>
+  <Crown class="spirit-deco" dots={18} radius={44} dot={3.4} color="var(--creme)" />
+  <div class="wrap">
+    <p class="eyebrow reveal">{s.eyebrow}</p>
+    <blockquote class="reveal" style="--i:1">{s.quote}</blockquote>
+    <div class="spirit-grid">
+      <div class="reveal" style="--i:2">
+        <p class="spirit-text">{s.text}</p>
+        {s.author && <p class="spirit-author">{s.author}</p>}
+      </div>
+      {s.note && <p class="spirit-note reveal" style="--i:3">{s.note}</p>}
+    </div>
+  </div>
+</section>

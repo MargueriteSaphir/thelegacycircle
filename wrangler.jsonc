@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-legacy-circle",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": ["/the-legacy-circle/api/*", "/circle", "/circle/*"]
+  },
+  // À activer au déploiement, une fois la zone margueritesaphir.com accessible depuis le compte Cloudflare :
+  // "routes": [
+  //   { "pattern": "margueritesaphir.com/the-legacy-circle*", "zone_name": "margueritesaphir.com" },
+  //   { "pattern": "margueritesaphir.com/circle*", "zone_name": "margueritesaphir.com" }
+  // ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "legacy-circle",
+      "database_id": "00000000-0000-0000-0000-000000000000", // à remplacer après `wrangler d1 create legacy-circle`
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "BASE_PATH": "/the-legacy-circle",
+    // Segment Flodesk « MS - Legacy Circle's waitlist ». Ne jamais y mettre « DB - Liste d'attente » (autre marque).
+    "FLODESK_SEGMENT_WAITLIST": "6aff57b672e075c1f8c765ab",
+    // Centres d'intérêt du formulaire -> segments Flodesk « MS – … »
+    "FLODESK_INTEREST_SEGMENTS": {
+      "gestion": "6b0079d414eef150df3fdf6c",
+      "revenus": "6b007a072d07304ab44cbf05",
+      "investissement": "6b007a1b44fffb391aa8bf90",
+      "patrimoine": "6b007a4ad7a29ca85a2d7bec",
+      "foi": "6b007a62dc59ba728808eaff",
+      "communaute": "6b007a8414eef150df3fdf71"
+    },
+    // Clé du champ personnalisé Flodesk « Pourquoi Circle » (vide tant que le champ n'est pas créé)
+    "FLODESK_FIELD_WHY": "",
+    "ALERT_FROM": "",
+    "ALERT_TO": ""
+  }
+  // Secrets (wrangler secret put …) : FLODESK_API_KEY, RESEND_API_KEY
+}

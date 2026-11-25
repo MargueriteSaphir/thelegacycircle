@@ -1,0 +1,20 @@
+---
+import site from '../content/site.yaml';
+import Crown from './Crown.astro';
+import Cta from './Cta.astro';
+import Icon from './Icon.astro';
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href={home} aria-label={`${site.name}, accueil`}>
+      <Crown /><span>the legacy circle</span>
+    </a>
+    <div class="header-actions">
+      <a class="icon-link" href={site.instagram.url} target="_blank" rel="noopener" aria-label={`Instagram de Marguerite (${site.instagram.handle})`}>
+        <Icon name="instagram" />
+      </a>
+      <Cta where="header" small />
+    </div>
+  </div>
+</header>

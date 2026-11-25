@@ -1,0 +1,18 @@
+---
+const { s } = Astro.props;
+---
+<section class="section" id={s.id}>
+  <div class="wrap audience-grid">
+    <div class="section-head reveal">
+      <p class="eyebrow">{s.eyebrow}</p>
+      <h2>{s.title}</h2>
+    </div>
+    <div>
+      <p class="audience-intro reveal">{s.intro}</p>
+      <ul class="checks">
+        {s.items.map((item: string, i: number) => <li class="reveal" style={`--i:${i % 4}`}>{item}</li>)}
+      </ul>
+      {s.note && <p class="audience-note reveal">{s.note}</p>}
+    </div>
+  </div>
+</section>

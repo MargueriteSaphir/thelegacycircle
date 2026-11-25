@@ -1,0 +1,12 @@
+---
+import site from '../content/site.yaml';
+import Icon from './Icon.astro';
+interface Props { where: string; variant?: string; small?: boolean; label?: string }
+const { where, variant = '', small = false, label = site.cta.label } = Astro.props;
+// Sur les autres pages, le bouton ramène à la landing page.
+const onLanding = Astro.url.pathname.replace(/\/$/, '') === import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = onLanding ? site.cta.target : `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${site.cta.target}`;
+---
+<a class:list={['btn', variant && `btn--${variant}`, small && 'btn--small']} href={href} data-cta={where}>
+  {label}<span class="arrow" style="width:1.1em;height:1.1em;display:inline-block"><Icon name="arrow" /></span>
+</a>

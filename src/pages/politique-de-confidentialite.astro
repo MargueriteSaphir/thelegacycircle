@@ -1,0 +1,44 @@
+---
+import site from '../content/site.yaml';
+import Base from '../layouts/Base.astro';
+import Todo from '../components/Todo.astro';
+const l = site.legal;
+const complete = l.company && l.contactEmail;
+---
+<Base title={`Politique de confidentialité — ${site.name}`} noindex={!complete}>
+  <section class="page">
+    <div class="wrap prose">
+      <h1>Politique de confidentialité</h1>
+      <p>Cette page explique quelles données sont collectées sur la page {site.name}, pourquoi, et comment exercer tes droits.</p>
+
+      <h2>Responsable du traitement</h2>
+      {complete ? <p>{l.company} — <a href={`mailto:${l.contactEmail}`}>{l.contactEmail}</a></p> : <Todo what="Société responsable du traitement et adresse e-mail de contact (à fournir par Marguerite)." />}
+
+      <h2>Données collectées par le formulaire</h2>
+      <p>Quand tu t'inscris à la liste d'attente, nous collectons :</p>
+      <ul>
+        <li>ton prénom et ton adresse e-mail ;</li>
+        <li>si tu les renseignes, ta réponse à la question libre et tes centres d'intérêt ;</li>
+        <li>la date et l'heure de ton consentement.</li>
+      </ul>
+      <p>Ces données servent uniquement à t'informer de l'ouverture de {site.name} et à t'envoyer les e-mails auxquels tu as consenti. La base légale est ton consentement, que tu peux retirer à tout moment grâce au lien de désinscription présent dans chaque e-mail.</p>
+
+      <h2>Destinataires</h2>
+      <ul>
+        <li>Flodesk, l'outil d'envoi d'e-mails dans lequel ton inscription est enregistrée ;</li>
+        <li>Cloudflare, qui héberge cette page et conserve un journal technique des inscriptions, pour qu'aucune ne soit perdue.</li>
+      </ul>
+      <p>Tes données ne sont ni vendues ni cédées à des tiers.</p>
+
+      <h2>Durée de conservation</h2>
+      <Todo what="Durée de conservation des données de la liste d'attente (à confirmer par Marguerite)." />
+
+      <h2>Mesure d'audience et cookies</h2>
+      <p>Aucun traceur n'est déposé sans ton accord. Si tu acceptes la mesure d'audience, nous enregistrons de façon anonyme les visites, le défilement de la page, les clics sur les boutons et la provenance de la visite, pour comprendre ce qui fonctionne. Ton choix est mémorisé dans ton navigateur. Tu peux le modifier à tout moment avec le lien « Gérer les cookies » en bas de page.</p>
+      {site.metaPixelId && <p>Avec ton accord, le Pixel Meta est également chargé pour mesurer l'efficacité de nos publications sur Instagram et Facebook.</p>}
+
+      <h2>Tes droits</h2>
+      <p>Tu peux demander l'accès à tes données, leur rectification ou leur suppression, et retirer ton consentement, en écrivant à l'adresse de contact ci-dessus. Tu peux aussi adresser une réclamation à la CNIL (cnil.fr).</p>
+    </div>
+  </section>
+</Base>

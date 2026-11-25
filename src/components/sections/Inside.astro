@@ -1,0 +1,24 @@
+---
+import Cta from '../Cta.astro';
+import Icon from '../Icon.astro';
+const { s } = Astro.props;
+---
+<section class="section" id={s.id}>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">{s.eyebrow}</p>
+      <h2>{s.title}</h2>
+    </div>
+    <ul class="cards">
+      {s.cards.map((c: any, i: number) => (
+        <li class="card reveal" style={`--i:${i % 3}`}>
+          <span class="card-icon"><Icon name={c.icon} /></span>
+          <span class="card-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </li>
+      ))}
+    </ul>
+    {s.cta && <div class="cta-row reveal"><Cta where="apres-cartes" /></div>}
+  </div>
+</section>
