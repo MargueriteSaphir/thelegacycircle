@@ -27,6 +27,19 @@ const m = String(s.title).match(/^(.*?)(\s+\S+\s+\S+\s*\?|\s+\S+)$/);
         <g class="ring" fill="var(--or)">{ring(22, 166).map((p) => <circle cx={p.x} cy={p.y} r="7.5" />)}</g>
         <g class="ring ring--2" fill="var(--beurre)">{ring(40, 196).map((p) => <circle cx={p.x} cy={p.y} r="3.6" />)}</g>
       </svg>
+      <svg class="badge" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="100" fill="var(--prune)" />
+        <defs><path id="badge-path" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" /></defs>
+        <g class="badge-text"><text fill="var(--creme)"><textPath href="#badge-path" textLength="440">liste d'attente ouverte ✦ places limitées ✦</textPath></text></g>
+        <circle cx="100" cy="100" r="30" fill="var(--or)" />
+      </svg>
     </div>
   </div>
+  {s.marquee && (
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {[0, 1].map(() => <span>{[...s.marquee, ...s.marquee].map((w: string) => <><b>{w}</b><i>✦</i></>)}</span>)}
+      </div>
+    </div>
+  )}
 </section>

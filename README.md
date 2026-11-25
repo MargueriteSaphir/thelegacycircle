@@ -13,7 +13,7 @@ Landing page de liste d'attente, prévue pour `margueritesaphir.com/the-legacy-c
 | Textes et ordre des 8 sections, FAQ | `src/content/landing.yaml` |
 | Instagram, bouton, référencement, mentions légales, Pixel Meta | `src/content/site.yaml` |
 | Photo de Marguerite, autres images | déposer dans `public/images/`, puis renseigner `photo:` |
-| Police Genty (licence de Marguerite) | déposer `public/fonts/genty.woff2` : elle remplace automatiquement la police provisoire (Fraunces) |
+| Police Genty (licence de Marguerite) | déposer `public/fonts/genty.woff2` : elle remplace automatiquement la police provisoire (Bagel Fat One) |
 | Logo définitif | `src/components/Crown.astro` et `public/favicon.svg` (la couronne actuelle est une piste indicative) |
 
 Ces fichiers se modifient directement sur GitHub (icône crayon). Un champ laissé vide s'affiche « À compléter » tant que

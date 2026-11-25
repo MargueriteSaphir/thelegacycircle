@@ -12,8 +12,7 @@ const { s } = Astro.props;
     <ul class="cards">
       {s.cards.map((c: any, i: number) => (
         <li class="card reveal" style={`--i:${i % 3}`}>
-          <span class="card-icon"><Icon name={c.icon} /></span>
-          <span class="card-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="card-top"><span class="card-icon"><Icon name={c.icon} /></span>{c.tag && <span class="tag">{c.tag}</span>}</span>
           <h3>{c.title}</h3>
           <p>{c.text}</p>
         </li>

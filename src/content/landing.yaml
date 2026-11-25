@@ -11,6 +11,7 @@ sections:
     title: "Et si tu construisais ton patrimoine avec intention ?"
     text: "The Legacy Circle est une communauté de femmes qui souhaitent développer leur intelligence financière, mieux comprendre leur argent et construire leur patrimoine avec intention."
     note: "La liste d'attente est ouverte. Les places du Circle sont limitées."
+    marquee: ["create", "handle", "multiply", "transmit"]   # bandeau défilant sous le premier écran
 
   - type: spirit
     id: esprit
@@ -28,18 +29,23 @@ sections:
     cards:
       - icon: play
         title: The Monthly Masterclass
+        tag: "Chaque mois"
         text: "Une vidéo exclusive chaque mois pour approfondir un sujet financier, entrepreneurial ou patrimonial, lié aux quatre piliers."
       - icon: live
         title: The Monthly Live
+        tag: "En direct"
         text: "Un rendez-vous en direct chaque mois pour poser tes questions et échanger. Les replays sont accessibles aux membres."
       - icon: community
         title: The Community
+        tag: "Espace privé"
         text: "L'espace privé pour discuter, partager ses expériences, s'encourager et apprendre les unes des autres."
       - icon: letter
         title: The Legacy Letter
+        tag: "Chaque semaine"
         text: "Une lettre hebdomadaire de Marguerite autour de l'argent, de la foi, du patrimoine et de la construction d'un héritage."
       - icon: library
         title: The Resource Library
+        tag: "Toujours plus riche"
         text: "Une bibliothèque de ressources qui s'enrichit progressivement : supports pratiques, documents, recommandations, outils."
 
   - type: pillars

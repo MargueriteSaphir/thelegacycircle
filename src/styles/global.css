@@ -11,7 +11,7 @@
   --blanc: #fffdf8;
   --prune-doux: rgba(62, 38, 56, 0.78);
 
-  --font-display: 'Genty', 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-display: 'Genty', 'Bagel Fat One', 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --font-accent: 'Bricolage Grotesque Variable', 'Albert Sans Variable', system-ui, sans-serif;
   --font-body: 'Albert Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -308,3 +308,75 @@ body.has-sticky .footer { padding-bottom: calc(110px + env(safe-area-inset-botto
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Direction « jeune et solaire » : titres ronds, pastilles, étiquettes, léger désordre assumé.
+   ───────────────────────────────────────────────────────────────────────────── */
+h1, h2, .display, .pillar-name, .footer-sign, .success h3 { font-weight: 400; font-variation-settings: normal; letter-spacing: 0; line-height: 1.04; }
+:root { --t-h1: clamp(2.6rem, 1.7rem + 4vw, 5rem); --t-h2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); --r-m: 28px; }
+
+/* Étiquettes de section : de petits autocollants */
+.eyebrow { background: var(--blanc); color: var(--prune); border: 2px solid var(--prune); border-radius: 999px; padding: 0.5em 1em 0.5em 0.85em; rotate: -2deg; letter-spacing: 0.08em; font-size: 0.78rem; box-shadow: 3px 3px 0 var(--prune); margin-bottom: 1.5rem; }
+.spirit .eyebrow, .waitlist .eyebrow { color: var(--prune); }
+
+/* Hero */
+.hero { padding-bottom: 0; }
+.hero .signature { rotate: -2deg; border: 2px solid var(--prune); box-shadow: 3px 3px 0 var(--prune); }
+.hero h1 em { color: var(--creme); background: var(--figue); border-radius: 0.28em; padding: 0 0.16em 0.06em; margin-left: -0.08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; display: inline-block; rotate: -1.5deg; }
+.sun .badge { position: absolute; inset: auto auto 2% -4%; width: 34%; height: auto; rotate: -12deg; filter: drop-shadow(4px 5px 0 rgba(62, 38, 56, 0.25)); }
+.badge-text { transform-origin: 100px 100px; animation: spin 24s linear infinite; font-family: var(--font-accent); font-weight: 700; font-size: 19px; letter-spacing: 0.04em; text-transform: uppercase; }
+@media (max-width: 899px) { .sun .badge { display: none; } }
+.marquee { margin-top: clamp(48px, 7vw, 88px); background: var(--prune); color: var(--creme); rotate: -1.5deg; width: 104%; margin-left: -2%; padding-block: 0.7rem; overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+.marquee-track span { display: flex; align-items: center; flex: none; }
+.marquee b { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem); padding-inline: 0.7em; }
+.marquee i { font-style: normal; color: var(--or); font-size: 1.3rem; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.hero + .spirit { margin-top: clamp(40px, 6vw, 72px); }
+
+/* L'esprit : une parole, pas une citation de magazine */
+.spirit blockquote { font-family: var(--font-accent); font-weight: 800; font-variation-settings: normal; font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.9rem); letter-spacing: -0.02em; line-height: 1.12; }
+.spirit-note { rotate: 2deg; border: 2px solid var(--prune); box-shadow: 5px 5px 0 var(--prune); }
+
+/* Cartes : légèrement de travers, se redressent au survol */
+.card { box-shadow: 6px 6px 0 var(--prune); transition: rotate 0.25s var(--ease), translate 0.25s var(--ease); }
+.card:nth-child(odd) { rotate: -1.2deg; }
+.card:nth-child(even) { rotate: 1deg; }
+.card:hover { rotate: 0deg; translate: 0 -4px; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 0.4rem; }
+.card-icon { margin: 0; }
+.tag { font-family: var(--font-accent); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.45em 0.9em; border-radius: 999px; border: 2px solid currentColor; white-space: nowrap; }
+.card h3 { font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem); font-weight: 800; }
+
+/* Piliers */
+.pillar { border: 2px solid var(--prune); box-shadow: 6px 6px 0 var(--prune); transition: rotate 0.25s var(--ease); }
+.pillar:hover { rotate: -1deg; }
+.pillar-index { align-self: flex-start; border: 2px solid currentColor; border-radius: 999px; padding: 0.3em 0.8em; }
+
+/* Pour qui : des bulles plutôt qu'une liste */
+.checks { display: flex; flex-wrap: wrap; gap: 10px; }
+.checks li { border: 2px solid var(--prune); border-radius: 999px; padding: 0.65em 1.15em; background: var(--blanc); font-family: var(--font-accent); font-weight: 600; font-size: clamp(1.02rem, 0.95rem + 0.4vw, 1.25rem); line-height: 1.25; align-items: center; gap: 0.6rem; }
+.checks li::before { width: 0.7em; height: 0.7em; margin: 0; box-shadow: none; background: var(--figue); }
+.checks li:nth-child(3n + 2) { background: var(--beurre); }
+.checks li:nth-child(3n) { background: var(--figue); color: var(--creme); }
+.checks li:nth-child(3n)::before { background: var(--or); }
+.checks li:nth-child(even) { rotate: 0.8deg; }
+.checks li:nth-child(odd) { rotate: -0.8deg; }
+.audience-note { rotate: -1deg; border: 2px solid var(--prune); box-shadow: 5px 5px 0 var(--prune); display: inline-block; }
+
+/* Fondatrice, formulaire */
+.founder-photo img, .founder-photo .photo-todo { rotate: -2deg; border: 2px solid var(--prune); box-shadow: 8px 8px 0 var(--prune); }
+.form-card { border: 2px solid var(--prune); box-shadow: 8px 8px 0 var(--prune); }
+.btn { box-shadow: 4px 5px 0 var(--prune); border: 2px solid var(--prune); }
+.btn:hover { transform: translate(-1px, -2px); box-shadow: 6px 8px 0 var(--prune); }
+.btn:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 var(--prune); }
+.btn--small { box-shadow: 3px 4px 0 var(--prune); }
+
+/* FAQ : des cartes arrondies */
+.faq-list { border: 0; display: grid; gap: 12px; }
+.faq-list details { border: 2px solid var(--prune); border-radius: var(--r-m); background: var(--blanc); padding-inline: clamp(18px, 3vw, 28px); transition: box-shadow 0.2s, translate 0.2s; }
+.faq-list details[open] { box-shadow: 5px 5px 0 var(--prune); translate: -2px -2px; background: var(--beurre); }
+.faq-list summary { font-weight: 800; padding-block: 1.1rem; }
+.faq-answer { padding-right: 0; }
+
+@media (max-width: 699px) { .card:nth-child(n), .checks li:nth-child(n) { rotate: none; } .card:nth-child(odd) { rotate: -0.8deg; } .card:nth-child(even) { rotate: 0.8deg; } }
