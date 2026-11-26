@@ -1,4 +1,0 @@
-# Copier ce fichier en .dev.vars pour le développement local (jamais commité).
-FLODESK_API_KEY=cle-locale-factice
-# En local, les envois partent vers le faux Flodesk de test/e2e.mjs et non vers le vrai compte.
-FLODESK_API_BASE=http://127.0.0.1:8799

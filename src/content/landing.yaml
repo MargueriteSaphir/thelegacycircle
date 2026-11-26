@@ -81,8 +81,8 @@ sections:
     eyebrow: La fondatrice
     title: "Marguerite"
     # Les trois éléments ci-dessous sont à fournir par Marguerite. Rien ne doit être inventé.
-    photo: ""          # chemin d'une image déposée dans public/images/, ex. "images/marguerite.jpg"
-    photoAlt: ""
+    photo: "images/marguerite.jpg"   # image déposée dans public/images/
+    photoAlt: "Portrait de Marguerite"
     bio: ""            # courte présentation
     vision: ""         # sa vision de l'éducation financière et de la construction du patrimoine
 
@@ -90,19 +90,7 @@ sections:
     title: "Rejoins les premières femmes du Legacy Circle."
     text: "Inscris-toi à la liste d'attente pour être informée en avant-première de l'ouverture et accéder aux conditions privilégiées réservées aux membres fondatrices."
     button: Je rejoins la liste d'attente
-    whyLabel: "Qu'est-ce qui te donne envie de rejoindre le Circle ?"
-    interestsLabel: "Ce qui t'intéresse le plus"
-    # Les clés (key) correspondent aux segments Flodesk « MS – … » : ne pas les modifier.
-    interests:
-      - { key: gestion, label: "Gestion de l'argent" }
-      - { key: revenus, label: "Développement des revenus" }
-      - { key: investissement, label: "Investissement" }
-      - { key: patrimoine, label: "Construction du patrimoine" }
-      - { key: foi, label: "Foi et argent" }
-      - { key: communaute, label: "Communauté et échanges" }
-    consent: "J'accepte de recevoir les e-mails de The Legacy Circle. Je peux me désinscrire à tout moment."
-    successTitle: "Tu es sur la liste."
-    successText: "Merci ! Tu seras informée en avant-première de l'ouverture du Circle. En attendant, retrouve Marguerite sur Instagram."
+    note: "L'inscription se fait sur notre formulaire Flodesk. Tu peux te désinscrire à tout moment."
 
   - type: faq
     id: faq

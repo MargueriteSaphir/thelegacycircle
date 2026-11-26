@@ -1,7 +1,5 @@
 ---
 import { existsSync } from 'node:fs';
-import '@fontsource/bagel-fat-one/latin-400.css';
-import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/albert-sans';
 import '../styles/global.css';
 import site from '../content/site.yaml';
@@ -14,9 +12,9 @@ const { title = site.seo.title, description = site.seo.description, noindex = fa
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(`${base}/og.jpg`, Astro.site).href;
-// Genty (police sous licence) : il suffit de déposer public/fonts/genty.woff2 pour qu'elle remplace la police provisoire.
-const hasGenty = existsSync(new URL('../../public/fonts/genty.woff2', import.meta.url));
-const gentyCss = `@font-face{font-family:'Genty';src:url('${base}/fonts/genty.woff2') format('woff2');font-weight:400 900;font-display:swap}`;
+// Police des titres : déposer public/fonts/titre.woff2 pour qu'elle remplace Albert Sans dans les titres.
+const hasTitleFont = existsSync(new URL('../../public/fonts/titre.woff2', import.meta.url));
+const titleFontCss = `@font-face{font-family:'Titre';src:url('${base}/fonts/titre.woff2') format('woff2');font-weight:400 900;font-display:swap}`;
 ---
 <!doctype html>
 <html lang="fr">
@@ -40,7 +38,7 @@ const gentyCss = `@font-face{font-family:'Genty';src:url('${base}/fonts/genty.wo
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    {hasGenty && <style set:html={gentyCss} />}
+    {hasTitleFont && <style set:html={titleFontCss} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body data-base={base} data-pixel={site.metaPixelId || undefined}>

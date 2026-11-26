@@ -2,64 +2,22 @@
 import site from '../../content/site.yaml';
 import Crown from '../Crown.astro';
 import Icon from '../Icon.astro';
+import Todo from '../Todo.astro';
 const { s } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// L'inscription passe uniquement par le formulaire Flodesk (une seule entrée, qui déclenche le workflow Flodesk).
 ---
 <section class="section waitlist on-dark" id="liste-attente">
   <Crown class="waitlist-deco" dots={20} radius={44} dot={3.2} color="var(--creme)" />
-  <div class="wrap waitlist-grid">
-    <div class="waitlist-copy reveal">
-      <p class="eyebrow">Liste d'attente</p>
-      <h2>{s.title}</h2>
-      <p class="lead">{s.text}</p>
+  <div class="wrap waitlist-center">
+    <p class="eyebrow reveal">Liste d'attente</p>
+    <h2 class="reveal" style="--i:1">{s.title}</h2>
+    <p class="lead reveal" style="--i:2">{s.text}</p>
+    <div class="reveal" style="--i:3">
+      <a class="btn btn--light btn--big" href={site.waitlistUrl || '#liste-attente'} data-cta="flodesk">
+        {s.button}<span class="arrow" style="width:1.1em;height:1.1em;display:inline-block"><Icon name="arrow" /></span>
+      </a>
     </div>
-    <div class="form-card reveal" style="--i:1">
-      <form id="waitlist-form" action={`${base}/api/waitlist`} method="post" novalidate>
-        <div class="field">
-          <label for="wl-first-name">Prénom</label>
-          <input id="wl-first-name" name="first_name" type="text" autocomplete="given-name" autocapitalize="words" maxlength="80" required aria-describedby="err-first_name" />
-          <p class="field-error" id="err-first_name" hidden></p>
-        </div>
-        <div class="field">
-          <label for="wl-email">Adresse e-mail</label>
-          <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="err-email hint-email" />
-          <p class="field-error" id="err-email" hidden></p>
-          <p class="field-hint" id="hint-email" hidden></p>
-        </div>
-        <div class="field">
-          <label for="wl-why">{s.whyLabel} <span class="optional">(facultatif)</span></label>
-          <textarea id="wl-why" name="why" rows="3" maxlength="1000"></textarea>
-        </div>
-        <fieldset class="field">
-          <legend>{s.interestsLabel} <span class="optional">(facultatif)</span></legend>
-          <div class="chips">
-            {s.interests.map((it: any) => (
-              <label class="chip"><input type="checkbox" name="interests" value={it.key} /><span>{it.label}</span></label>
-            ))}
-          </div>
-        </fieldset>
-        <div class="field">
-          <div class="consent">
-            <input id="wl-consent" name="consent" type="checkbox" required aria-describedby="err-consent" />
-            <label for="wl-consent">
-              {s.consent} <a href={`${base}/politique-de-confidentialite/`}>Politique de confidentialité</a>
-            </label>
-          </div>
-          <p class="field-error" id="err-consent" hidden></p>
-        </div>
-        <div class="hp" aria-hidden="true">
-          <label for="wl-website">Ne pas remplir ce champ</label>
-          <input id="wl-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-        </div>
-        <button class="btn" type="submit">{s.button}</button>
-        <p class="form-status" role="alert"></p>
-      </form>
-      <div class="success" id="waitlist-success" hidden tabindex="-1">
-        <Crown class="crown" />
-        <h3>{s.successTitle}</h3>
-        <p>{s.successText}</p>
-        <a class="btn" href={site.instagram.url} target="_blank" rel="noopener"><span style="width:1.3em;height:1.3em;display:inline-block"><Icon name="instagram" /></span>Suivre {site.instagram.handle}</a>
-      </div>
-    </div>
+    {s.note && <p class="waitlist-note reveal" style="--i:4">{s.note}</p>}
+    {!site.waitlistUrl && <Todo what="Lien public du formulaire Flodesk « TLC - Liste d'attente » (à renseigner dans site.yaml)." />}
   </div>
 </section>

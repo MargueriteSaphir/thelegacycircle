@@ -15,6 +15,9 @@ instagram:
   handle: "@itsmargueritesaphir"
   url: "https://www.instagram.com/itsmargueritesaphir/"
 
+# Lien public du formulaire Flodesk « TLC - Liste d'attente » : la seule porte d'entrée de la liste d'attente.
+waitlistUrl: ""
+
 cta:
   label: Rejoindre la liste d'attente
   target: "#liste-attente"

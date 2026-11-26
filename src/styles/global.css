@@ -11,8 +11,8 @@
   --blanc: #fffdf8;
   --prune-doux: rgba(62, 38, 56, 0.78);
 
-  --font-display: 'Genty', 'Bagel Fat One', 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --font-accent: 'Bricolage Grotesque Variable', 'Albert Sans Variable', system-ui, sans-serif;
+  --font-display: 'Titre', 'Albert Sans Variable', system-ui, sans-serif;
+  --font-accent: 'Albert Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Albert Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --t-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
@@ -204,7 +204,7 @@ p { text-wrap: pretty; }
 .founder { background: var(--blanc); }
 .founder-grid { display: grid; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .founder-photo { position: relative; width: min(100%, 420px); margin-inline: auto; }
-.founder-photo img, .founder-photo .photo-todo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px var(--r-m) var(--r-m); }
+.founder-photo img, .founder-photo .photo-todo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px var(--r-m) var(--r-m); }
 .photo-todo { background: var(--beurre); display: grid; place-items: center; text-align: center; padding: 2rem; border: 2px dashed var(--prune); font-family: var(--font-accent); }
 .founder-photo::after { content: ''; position: absolute; right: -34px; bottom: 44px; width: 120px; height: 120px; border-radius: 50%; background: var(--or); z-index: -1; }
 .founder-photo { isolation: isolate; }
@@ -312,7 +312,7 @@ body.has-sticky .footer { padding-bottom: calc(110px + env(safe-area-inset-botto
 /* ─────────────────────────────────────────────────────────────────────────────
    Direction « jeune et solaire » : titres ronds, pastilles, étiquettes, léger désordre assumé.
    ───────────────────────────────────────────────────────────────────────────── */
-h1, h2, .display, .pillar-name, .footer-sign, .success h3 { font-weight: 400; font-variation-settings: normal; letter-spacing: 0; line-height: 1.04; }
+h1, h2, .display, .pillar-name, .footer-sign { font-weight: 800; font-variation-settings: normal; letter-spacing: -0.03em; line-height: 1.04; }
 :root { --t-h1: clamp(2.6rem, 1.7rem + 4vw, 5rem); --t-h2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); --r-m: 28px; }
 
 /* Étiquettes de section : de petits autocollants */
@@ -329,7 +329,7 @@ h1, h2, .display, .pillar-name, .footer-sign, .success h3 { font-weight: 400; fo
 .marquee { margin-top: clamp(48px, 7vw, 88px); background: var(--prune); color: var(--creme); rotate: -1.5deg; width: 104%; margin-left: -2%; padding-block: 0.7rem; overflow: hidden; }
 .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
 .marquee-track span { display: flex; align-items: center; flex: none; }
-.marquee b { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem); padding-inline: 0.7em; }
+.marquee b { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem); padding-inline: 0.7em; }
 .marquee i { font-style: normal; color: var(--or); font-size: 1.3rem; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .hero + .spirit { margin-top: clamp(40px, 6vw, 72px); }
@@ -380,3 +380,12 @@ h1, h2, .display, .pillar-name, .footer-sign, .success h3 { font-weight: 400; fo
 .faq-answer { padding-right: 0; }
 
 @media (max-width: 699px) { .card:nth-child(n), .checks li:nth-child(n) { rotate: none; } .card:nth-child(odd) { rotate: -0.8deg; } .card:nth-child(even) { rotate: 0.8deg; } }
+
+/* Liste d'attente : un seul bouton, vers le formulaire Flodesk */
+.waitlist-center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.waitlist-center h2 { max-width: 16em; }
+.waitlist-center .lead { max-width: 36rem; }
+.waitlist-center .eyebrow { margin-bottom: 0; }
+.btn--big { min-height: 68px; padding: 1em 2.2em; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); }
+.waitlist-note { font-size: 0.97rem; opacity: 0.9; max-width: 30rem; }
+.waitlist .todo { max-width: 34rem; }

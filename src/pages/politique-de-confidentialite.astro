@@ -14,21 +14,8 @@ const complete = l.company && l.contactEmail;
       <h2>Responsable du traitement</h2>
       {complete ? <p>{l.company} — <a href={`mailto:${l.contactEmail}`}>{l.contactEmail}</a></p> : <Todo what="Société responsable du traitement et adresse e-mail de contact (à fournir par Marguerite)." />}
 
-      <h2>Données collectées par le formulaire</h2>
-      <p>Quand tu t'inscris à la liste d'attente, nous collectons :</p>
-      <ul>
-        <li>ton prénom et ton adresse e-mail ;</li>
-        <li>si tu les renseignes, ta réponse à la question libre et tes centres d'intérêt ;</li>
-        <li>la date et l'heure de ton consentement.</li>
-      </ul>
-      <p>Ces données servent uniquement à t'informer de l'ouverture de {site.name} et à t'envoyer les e-mails auxquels tu as consenti. La base légale est ton consentement, que tu peux retirer à tout moment grâce au lien de désinscription présent dans chaque e-mail.</p>
-
-      <h2>Destinataires</h2>
-      <ul>
-        <li>Flodesk, l'outil d'envoi d'e-mails dans lequel ton inscription est enregistrée ;</li>
-        <li>Cloudflare, qui héberge cette page et conserve un journal technique des inscriptions, pour qu'aucune ne soit perdue.</li>
-      </ul>
-      <p>Tes données ne sont ni vendues ni cédées à des tiers.</p>
+      <h2>Inscription à la liste d'attente</h2>
+      <p>L'inscription se fait sur un formulaire hébergé par Flodesk, notre outil d'envoi d'e-mails. Les informations que tu y saisis servent uniquement à t'informer de l'ouverture de {site.name} et à t'envoyer les e-mails auxquels tu as consenti. Tu peux te désinscrire à tout moment grâce au lien présent dans chaque e-mail. Tes données ne sont ni vendues ni cédées à des tiers.</p>
 
       <h2>Durée de conservation</h2>
       <Todo what="Durée de conservation des données de la liste d'attente (à confirmer par Marguerite)." />

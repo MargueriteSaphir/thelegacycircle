@@ -1,4 +1,4 @@
-// Comportements de la page : apparition au défilement, barre mobile, consentement, mesure, formulaire.
+// Comportements de la page : apparition au défilement, barre mobile, consentement, mesure.
 const base = document.body.dataset.base ?? '';
 const CONSENT_KEY = 'tlc-consent';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
@@ -53,7 +53,7 @@ function track(name: string, detail?: string) {
   if (!navigator.sendBeacon?.(url, new Blob([body], { type: 'text/plain' }))) {
     fetch(url, { method: 'POST', body, keepalive: true }).catch(() => {});
   }
-  if (name === 'signup') (window as any).fbq?.('track', 'Lead');
+  if (name === 'cta_click' && detail === 'flodesk') (window as any).fbq?.('track', 'Lead');
 }
 
 function loadPixel(id: string) {
@@ -106,110 +106,3 @@ if (banner) {
   );
 }
 startTracking();
-
-/* ── Formulaire de liste d'attente ───────────────────────────────────────── */
-const form = document.getElementById('waitlist-form') as HTMLFormElement | null;
-if (form) {
-  const loadedAt = Date.now();
-  const status = form.querySelector<HTMLElement>('.form-status')!;
-  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const buttonLabel = button.textContent ?? '';
-  const email = form.elements.namedItem('email') as HTMLInputElement;
-  const hint = document.getElementById('hint-email')!;
-  const messages: Record<string, string> = {
-    unavailable: "L'inscription n'a pas pu être enregistrée. Réessaie dans un instant.",
-    network: 'La connexion semble interrompue. Vérifie ton réseau puis réessaie.',
-    invalid: 'Vérifie les champs indiqués, puis réessaie.',
-  };
-
-  const setError = (name: string, message: string | null) => {
-    const field = form.elements.namedItem(name) as HTMLInputElement | null;
-    const box = document.getElementById(`err-${name}`);
-    if (field) message ? field.setAttribute('aria-invalid', 'true') : field.removeAttribute('aria-invalid');
-    if (box) { box.textContent = message ?? ''; box.hidden = !message; }
-  };
-
-  // Fautes de frappe fréquentes dans le nom de domaine : on propose la correction, sans l'imposer.
-  const typos: Record<string, string> = {
-    'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmail.fr': 'gmail.com', 'gmail.co': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com',
-    'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.co': 'hotmail.com',
-    'outlok.com': 'outlook.com', 'outloo.com': 'outlook.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yaho.fr': 'yahoo.fr',
-    'iclou.com': 'icloud.com', 'icloud.co': 'icloud.com', 'orage.fr': 'orange.fr', 'ornage.fr': 'orange.fr',
-  };
-  const suggest = () => {
-    const [local, domain] = email.value.trim().toLowerCase().split('@');
-    const fixed = domain && typos[domain];
-    hint.hidden = !fixed;
-    hint.replaceChildren();
-    if (!fixed) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = `${local}@${fixed}`;
-    btn.addEventListener('click', () => { email.value = `${local}@${fixed}`; hint.hidden = true; setError('email', null); });
-    hint.append('Tu voulais dire ', btn, ' ?');
-  };
-  email.addEventListener('blur', suggest);
-  form.addEventListener('input', (e) => {
-    const name = (e.target as HTMLInputElement).name;
-    if (name) setError(name, null);
-    status.textContent = '';
-  });
-
-  const validate = () => {
-    const errors: Record<string, string> = {};
-    const data = new FormData(form);
-    if (!String(data.get('first_name') ?? '').trim()) errors.first_name = 'Indique ton prénom.';
-    const mail = String(data.get('email') ?? '').trim();
-    if (!mail) errors.email = 'Indique ton adresse e-mail.';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) errors.email = "Cette adresse e-mail ne semble pas valide. Vérifie qu'il n'y a pas de faute de frappe.";
-    if (!data.get('consent')) errors.consent = 'Coche la case pour recevoir les e-mails du Circle.';
-    return errors;
-  };
-
-  const showErrors = (errors: Record<string, string>) => {
-    ['first_name', 'email', 'consent'].forEach((n) => setError(n, errors[n] ?? null));
-    const first = Object.keys(errors)[0];
-    if (first) (form.elements.namedItem(first) as HTMLElement | null)?.focus();
-  };
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const errors = validate();
-    showErrors(errors);
-    if (Object.keys(errors).length) return;
-
-    const data = new FormData(form);
-    const payload = {
-      first_name: data.get('first_name'), email: data.get('email'), why: data.get('why'),
-      interests: data.getAll('interests'), consent: true, website: data.get('website'),
-      elapsed: Date.now() - loadedAt,
-      utm: consent() === 'granted' ? utm : undefined,
-    };
-    button.disabled = true;
-    button.textContent = 'Inscription en cours…';
-    status.textContent = '';
-    try {
-      const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const out = await res.json().catch(() => ({}));
-      if (res.ok && out.ok) {
-        track('signup');
-        const success = document.getElementById('waitlist-success')!;
-        form.hidden = true;
-        success.hidden = false;
-        success.focus({ preventScroll: true });
-        success.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-        return;
-      }
-      if (out.fields) showErrors(out.fields);
-      status.textContent = messages[out.code] ?? messages.unavailable;
-    } catch {
-      status.textContent = messages.network;
-    }
-    button.disabled = false;
-    button.textContent = buttonLabel;
-  });
-
-  // Retour d'un envoi sans JavaScript qui a échoué.
-  const code = params.get('erreur');
-  if (code) status.textContent = messages[code] ?? messages.unavailable;
-}
